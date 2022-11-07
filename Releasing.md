@@ -1,3 +1,5 @@
+This procedure requires write access to the repo and the right to push new crates versions to crates.io.
+
 To release version X.Y.Z:
 
 1. Create a PR for main with the package version set to X.Y.Z for each of the crates:
