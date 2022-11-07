@@ -1,14 +1,16 @@
+This procedure describes how to release version X.Y.Z.
+
 This procedure requires write access to the repo and the right to push new crates versions to crates.io.
 
-To release version X.Y.Z:
+Pre-conditions:
 
-1. Create a PR for main with the package version set to X.Y.Z for each of the crates:
+* Each of the creates has the package version set to X.Y.Z:
 
    * daphne/Cargo.toml
    * daphne_worker/Cargo.toml
    * daphne_worker_test/Cargo.toml
 
-   Get the PR approved and merge it into main.
+Instructions:
 
 1. Create the release branch:
 
@@ -18,7 +20,9 @@ To release version X.Y.Z:
    git push -u origin release/X.Y.Z
    ```
 
-1. Create a PR for release/X.Y.Z in which all daphne and daphne_worker dependencies are hard-coded to X.Y.Z:
+1. Create a PR for main that bumps the package versions to X.Y.Z+1. Get the PR approved and merge into main.
+
+1. Checkout release/X.Y.Z and create a PR for release/X.Y.Z in which all daphne and daphne_worker dependencies are hard-coded to X.Y.Z:
 
      ```
      diff --git a/daphne_worker/Cargo.toml b/daphne_worker/Cargo.toml
@@ -72,3 +76,8 @@ To release version X.Y.Z:
    Note that daphne_worker_test is not published, as it is only useful for our own testing purposes.
 
 1. Merge the PR into release/X.Y.Z.
+
+Post-conditions:
+
+* The version of daphne and daphne_worker on crates.io is X.Y.Z.
+* The version on main is X.Y.Z+1.
