@@ -77,7 +77,18 @@ Instructions:
 
 1. Merge the PR into release/X.Y.Z.
 
+1. Tag the release branch:
+
+   ```
+   git checkout release/X.Y.Z
+   git fetch
+   git merge origin/release/X.Y.Z
+   git tag X.Y.Z
+   git push --tags
+   ```
+
 Post-conditions:
 
 * The version of daphne and daphne_worker on crates.io is X.Y.Z.
 * The version on main is X.Y.Z+1.
+* The release branch has tag X.Y.Z.
